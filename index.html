@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bukaro Limbe Specials | Order Form</title>
+  <style>
+    :root { 
+      --primary: #2ecc71; 
+      --whatsapp: #25D366; 
+      --bg: #f4f7f6; 
+      --reset: #95a5a6; 
+      --accent: #f39c12;
+    }
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: var(--bg); 
+      display: flex; 
+      justify-content: center; 
+      padding: 20px; 
+      margin: 0;
+    }
+    .form-container { 
+      width: 100%; 
+      max-width: 480px; 
+      background: #fff; 
+      padding: 30px; 
+      border-radius: 20px; 
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
+    }
+    .header-image {
+      width: calc(100% + 60px);
+      margin: -30px -30px 20px -30px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 20px 20px 0 0;
+    }
+    h2 { text-align: center; color: #2c3e50; margin-bottom: 5px; }
+    p.subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; font-size: 0.9em; }
+    h3 { font-size: 1.1em; color: #34495e; border-bottom: 2px solid #ecf0f1; padding-bottom: 8px; margin-top: 25px; }
+    
+    .input-group { margin-bottom: 18px; }
+    label { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; font-size: 0.9em; color: #34495e; }
+    span.price { font-weight: normal; color: #95a5a6; }
+    
+    input, select, textarea { 
+      width: 100%; 
+      padding: 12px; 
+      border: 1.5px solid #dcdde1; 
+      border-radius: 10px; 
+      box-sizing: border-box; 
+      font-size: 15px;
+      transition: border-color 0.3s;
+    }
+    input:focus { border-color: var(--primary); outline: none; }
+    
+    .checkbox-group { 
+      display: flex; 
+      align-items: center; 
+      gap: 12px; 
+      background: #fff9e6; 
+      padding: 12px; 
+      border-radius: 10px; 
+      border: 1px solid #ffeeba; 
+      cursor: pointer; 
+    }
+    .checkbox-group input { width: 20px; height: 20px; margin: 0; }
+
+    .discount-badge { 
+      display: none; 
+      background: #e8f5e9; 
+      color: #2e7d32; 
+      padding: 12px; 
+      border-radius: 10px; 
+      font-size: 0.85em; 
+      margin-top: 15px; 
+      border: 1px solid #c8e6c9; 
+      text-align: center;
+    }
+    
+    .summary-box { 
+      background: #2c3e50; 
+      color: white;
+      padding: 20px; 
+      border-radius: 12px; 
+      margin: 25px 0; 
+      text-align: center;
+    }
+    .total-label { font-size: 0.9em; color: #bdc3c7; margin-bottom: 5px; }
+    .total-amount { font-size: 28px; font-weight: bold; color: var(--primary); }
+    .original-price { text-decoration: line-through; color: #e74c3c; font-size: 0.6em; vertical-align: middle; margin-right: 8px; }
+    
+    .btn-group { display: flex; flex-direction: column; gap: 12px; }
+    .checkout-btn { 
+      background: var(--whatsapp); 
+      color: white; 
+      border: none; 
+      padding: 18px; 
+      border-radius: 12px; 
+      font-size: 17px; 
+      font-weight: bold; 
+      cursor: pointer; 
+      transition: transform 0.2s, background 0.2s;
+    }
+    .checkout-btn:hover { background: #21b858; transform: translateY(-2px); }
+    .reset-btn { 
+      background: transparent; 
+      color: var(--reset); 
+      border: 1.5px solid var(--reset); 
+      padding: 12px; 
+      border-radius: 12px; 
+      font-size: 14px; 
+      cursor: pointer; 
+    }
+    .reset-btn:hover { background: #f1f2f6; }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <img src="http://googleusercontent.com/image_collection/image_retrieval/11268683271484808161_0" alt="Bukaro Grilled Fish" class="header-image">
+
+  <form id="orderForm">
+    <h2>Bukaro Limbe Specials</h2>
+    <p class="subtitle">Freshly Grilled Fish & Ripe Plantains</p>
+<div class="input-group">
+      <label>Customer Name</label>
+      <input type="text" id="custName" placeholder="Enter your name" required>
+    </div>
+
+    <h3>Menu Selection</h3>
+    <div class="input-group">
+      <label>Grilled Fish <span class="price">£10 (min 2)</span></label>
+      <input type="number" id="fish" min="2" value="2">
+    </div>
+    <div class="input-group">
+      <label>Cameroon Spices <span class="price">£5</span></label>
+      <input type="number" id="spices" min="0" value="0">
+    </div>
+    <div class="input-group">
+      <label>Cameroon Pepper <span class="price">£5</span></label>
+      <input type="number" id="pepper" min="0" value="0">
+    </div>
+    <div class="input-group">
+      <label>Ripe Plantains <span class="price">£2 per 100g</span></label>
+      <input type="number" id="plantains" min="0" step="100" value="0" placeholder="e.g. 200">
+    </div>
+
+    <h3>Preferences</h3>
+    <div class="input-group">
+      <label class="checkbox-group">
+        <input type="checkbox" id="extraSpicy"> 
+        <span>🔥 Add Extra Spicy (+£2.00)</span>
+      </label>
+    </div>
+    <div class="input-group">
+      <label>Special Instructions</label>
+      <textarea id="notes" placeholder="Any specific requirements..."></textarea>
+    </div>
+
+    <h3>Logistics</h3>
+    <div class="input-group">
+      <label>Order Method</label>
+      <select id="delivery">
+        <option value="pickup">Pickup (Free)</option>
+        <option value="delivery">Delivery (+£10)</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label>Promo Code</label>
+      <input type="text" id="promoCode" placeholder="Enter code (e.g., SAVE5)">
+      <div id="promo-msg" class="discount-badge">✅ Spend over £60 for 5% off with code <b>SAVE5</b>!</div>
+    </div>
+
+    <div class="summary-box">
+      <div class="total-label">Estimated Total (incl. £10 Service Fee)</div>
+      <div class="total-amount">
+        <span id="old-price-display" class="original-price" style="display:none"></span>
+        £<span id="total">0.00</span>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" class="checkout-btn" onclick="sendWhatsApp()">Order via WhatsApp</button>
+      <button type="button" class="reset-btn" onclick="resetForm()">Reset Form</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const PRICES = { fish: 10, spices: 5, pepper: 5, service: 10, delivery: 10, extraSpicy: 2, plantainPer100g: 2 };
+  const VALID_CODE = "SAVE5";
+
+  // Listen for any changes to update total live
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', calculateTotal);
+  });
+
+  function calculateTotal() {
+    let fishQty = Math.max(2, parseInt(document.getElementById('fish').value) || 2);
+    let spicesQty = parseInt(document.getElementById('spices').value) || 0;
+    let pepperQty = parseInt(document.getElementById('pepper').value) || 0;
+    let plantainWeight = parseInt(document.getElementById('plantains').value) || 0;
+    let method = document.getElementById('delivery').value;
+let isExtraSpicy = document.getElementById('extraSpicy').checked;
+    let promoInput = document.getElementById('promoCode').value.toUpperCase();
+
+    // Math
+    let plantainCost = (plantainWeight / 100) * PRICES.plantainPer100g;
+    let subtotal = (fishQty * PRICES.fish) + (spicesQty * PRICES.spices) + (pepperQty * PRICES.pepper) + plantainCost + PRICES.service;
+    
+    if (method === 'delivery') subtotal += PRICES.delivery;
+    if (isExtraSpicy) subtotal += PRICES.extraSpicy;
+
+    // Promo visibility
+    const promoMsg = document.getElementById('promo-msg');
+    promoMsg.style.display = (subtotal >= 60) ? 'block' : 'none';
+
+    let finalTotal = subtotal;
+    let discountApplied = false;
+    if (subtotal >= 60 && promoInput === VALID_CODE) {
+      finalTotal = subtotal * 0.95;
+      discountApplied = true;
+    }
+
+    // Update UI
+    document.getElementById('total').textContent = finalTotal.toFixed(2);
+    const oldPriceDisplay = document.getElementById('old-price-display');
+    if (discountApplied) {
+      oldPriceDisplay.style.display = 'inline';
+      oldPriceDisplay.textContent = "£" + subtotal.toFixed(2);
+    } else {
+      oldPriceDisplay.style.display = 'none';
+    }
+
+    return { name: document.getElementById('custName').value, fishQty, spicesQty, pepperQty, plantainWeight, method, isExtraSpicy, finalTotal, discountApplied, notes: document.getElementById('notes').value };
+  }
+
+  function resetForm() {
+    document.getElementById('orderForm').reset();
+    document.getElementById('fish').value = 2; // Keep minimum
+    calculateTotal();
+  }
+
+  function sendWhatsApp() {
+    const data = calculateTotal();
+    const myNum = "447000000000"; // <-- ENTER YOUR WHATSAPP NUMBER HERE
+
+    if(!data.name) {
+      alert("Please enter your name first!");
+      return;
+    }
+
+    let message = *NEW BUKARO ORDER*%0A +
+      👤 *Customer:* ${data.name}%0A +
+      🐟 *Fish:* ${data.fishQty}%0A +
+      🌿 *Spices:* ${data.spicesQty}%0A +
+      🌶️ *Pepper:* ${data.pepperQty}%0A +
+      🍌 *Plantains:* ${data.plantainWeight}g%0A +
+      🔥 *Extra Spicy:* ${data.isExtraSpicy ? 'YES' : 'NO'}%0A +
+      🚚 *Method:* ${data.method.toUpperCase()}%0A;
+    
+    if (data.notes) message += 📝 *Notes:* ${data.notes}%0A;
+    if (data.discountApplied) message += 🏷️ *Promo:* 5% OFF Applied%0A;
+    
+    message += --------------------------%0A +
+               💰 *TOTAL: £${data.finalTotal.toFixed(2)}*;
+
+    window.open(https://wa.me/${myNum}?text=${message}, '_blank');
+  }
+
+  // Set initial total on load
+  calculateTotal();
+</script>
+
+</body>
+</html>
